@@ -104,13 +104,13 @@ const Dashboard = ({ user, setUser }) => {
         };
 
         // Subscriptions cleanup before re-subscribing
-        socket.off('newRideRequest');
+        socket.off('new-ride');
         socket.off('rideRejected');
         socket.off('rideCompleted');
         socket.off('rideStatusUpdated');
         socket.off('rideStarted');
 
-        const unsubRequest = subscribeToEvent('newRideRequest', (data) => {
+        const unsubRequest = subscribeToEvent('new-ride', (data) => {
             console.log("🔥 [Socket] RECEIVED RIDE REQUEST:", data);
             setActiveRide(data);
             setRideStatus('pending_request');
